@@ -21,12 +21,8 @@
 		"typeProperties": {
 			"location": {
 				"type": "AzureBlobFSLocation",
-				"fileName": {
-					"value": "@dataset().timestamp",
-					"type": "Expression"
-				},
 				"folderPath": {
-					"value": "@concat(dataset().source_system,'/',\ndataset().table)",
+					"value": "@concat(dataset().source_system,'/',\ndataset().table,\ndataset().timestamp)",
 					"type": "Expression"
 				},
 				"fileSystem": "bronze"
