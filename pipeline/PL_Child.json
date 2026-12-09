@@ -125,6 +125,10 @@
 							"table": {
 								"value": "@activity('Lookup Table Records').output.firstRow.source_table_name",
 								"type": "Expression"
+							},
+							"timestamp": {
+								"value": "@variables('timestamp')",
+								"type": "Expression"
 							}
 						}
 					}
