@@ -22,7 +22,7 @@
 			"location": {
 				"type": "AzureBlobFSLocation",
 				"folderPath": {
-					"value": "@concat(dataset().source_system,'/',\ndataset().table,\ndataset().timestamp)",
+					"value": "@concat(dataset().source_system,'/',\ndataset().table,'/',\ndataset().timestamp)",
 					"type": "Expression"
 				},
 				"fileSystem": "bronze"
