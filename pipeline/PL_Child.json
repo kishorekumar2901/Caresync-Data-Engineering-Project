@@ -78,12 +78,55 @@
 						"queryTimeout": "02:00:00",
 						"partitionOption": "None"
 					},
-					"enableStaging": false
+					"sink": {
+						"type": "ParquetSink",
+						"storeSettings": {
+							"type": "AzureBlobFSWriteSettings"
+						},
+						"formatSettings": {
+							"type": "ParquetWriteSettings"
+						}
+					},
+					"enableStaging": false,
+					"translator": {
+						"type": "TabularTranslator",
+						"typeConversion": true,
+						"typeConversionSettings": {
+							"allowDataTruncation": true,
+							"treatBooleanAsNumber": false
+						}
+					}
 				},
 				"inputs": [
 					{
 						"referenceName": "DS_SqlServerTable",
-						"type": "DatasetReference"
+						"type": "DatasetReference",
+						"parameters": {
+							"schema": {
+								"value": "@activity('Lookup Table Records').output.firstRow.source_schema_name",
+								"type": "Expression"
+							},
+							"table": {
+								"value": "@activity('Lookup Table Records').output.firstRow.source_table_name",
+								"type": "Expression"
+							}
+						}
+					}
+				],
+				"outputs": [
+					{
+						"referenceName": "DS_ADLS",
+						"type": "DatasetReference",
+						"parameters": {
+							"source_system": {
+								"value": "@activity('Lookup Table Records').output.firstRow.source_system",
+								"type": "Expression"
+							},
+							"table": {
+								"value": "@activity('Lookup Table Records').output.firstRow.source_table_name",
+								"type": "Expression"
+							}
+						}
 					}
 				]
 			}
